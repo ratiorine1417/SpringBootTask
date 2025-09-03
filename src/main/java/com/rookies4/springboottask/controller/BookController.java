@@ -14,6 +14,7 @@ import java.util.List;
 @RequestMapping("/api/books")
 @RequiredArgsConstructor
 public class BookController {
+
     private final BookService bookService;
 
     @GetMapping
@@ -46,6 +47,12 @@ public class BookController {
         return ResponseEntity.ok(books);
     }
 
+    @GetMapping("/publisher/{publisherId}")
+    public ResponseEntity<List<BookDTO.Response>> getBooksByPublisherId(@PathVariable Long publisherId) {
+        List<BookDTO.Response> books = bookService.getBooksByPublisherId(publisherId);
+        return ResponseEntity.ok(books);
+    }
+
     @PostMapping
     public ResponseEntity<BookDTO.Response> createBook(@Valid @RequestBody BookDTO.Request request) {
         BookDTO.Response createdBook = bookService.createBook(request);
@@ -53,26 +60,9 @@ public class BookController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<BookDTO.Response> updateBook(
-            @PathVariable Long id,
-            @Valid @RequestBody BookDTO.Request request) {
+    public ResponseEntity<BookDTO.Response> updateBook(@PathVariable Long id,
+                                                       @Valid @RequestBody BookDTO.Request request) {
         BookDTO.Response updatedBook = bookService.updateBook(id, request);
-        return ResponseEntity.ok(updatedBook);
-    }
-
-    @PatchMapping("/{id}")
-    public ResponseEntity<BookDTO.Response> updatePatchBook(
-            @PathVariable Long id,
-            @RequestBody BookDTO.PatchRequest request) {
-        BookDTO.Response updatedBook = bookService.updatePatchBook(id, request);
-        return ResponseEntity.ok(updatedBook);
-    }
-
-    @PatchMapping("/{id}/detail")
-    public ResponseEntity<BookDTO.Response> updatePatchBookDetail(
-            @PathVariable Long id,
-            @RequestBody BookDTO.BookDetailPatchRequest request) {
-        BookDTO.Response updatedBook = bookService.updatePatchBookDetail(id, request);
         return ResponseEntity.ok(updatedBook);
     }
 
