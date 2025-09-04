@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@Slf4j
 @RestController
 @RequestMapping("/api/publishers")
 @RequiredArgsConstructor
@@ -36,6 +35,13 @@ public class PublisherController {
     public ResponseEntity<PublisherDTO.Response> getPublisherByName(@PathVariable String name) {
         PublisherDTO.Response publisher = publisherService.getPublisherByName(name);
         return ResponseEntity.ok(publisher);
+    }
+
+    //출판사별 도서 목록 조회
+    @GetMapping("/{id}/books")
+    public ResponseEntity<List<BookDTO.Response>> getPubBooksById(@PathVariable Long id) {
+        List<BookDTO.Response> publishers = publisherService.getBooksFromPublisherById(id);
+        return ResponseEntity.ok(publishers);
     }
 
     @PostMapping

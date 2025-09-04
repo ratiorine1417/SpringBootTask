@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -43,6 +44,16 @@ public class PublisherService {
         Publisher publisher = publisherRepository.findByName(name)
                 .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "Publisher", "name", name));
         return PublisherDTO.Response.fromEntity(publisher);
+    }
+
+    //출판사별 도서 목록 조회
+    public List<BookDTO.Response> getBooksFromPublisherById(Long id) {
+        Publisher publisher = publisherRepository.findByIdWithBooks(id)
+                .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "Publisher", "id", id));
+        List<Book> publishers = publisher.getBooks();
+        return publishers.stream()
+                .map(BookDTO.Response::fromEntity)
+                .toList();
     }
 
     @Transactional
